@@ -24,6 +24,7 @@ export function DetailSheet({ open, onClose, originRef, label, children }: Detai
       if (!sheet.open) {
         morph(origin, sheet, () => {
           sheet.showModal();
+          origin.style.visibility = "hidden";
           // focus the content, not ✕: no ring appears on touch, and arrow keys scroll
           scrollRef.current!.focus({ preventScroll: true });
         });
@@ -34,6 +35,7 @@ export function DetailSheet({ open, onClose, originRef, label, children }: Detai
     if (sheet.open) {
       morph(sheet, origin, () => {
         sheet.close();
+        origin.style.visibility = "";
         // left over from a swipe
         sheet.removeAttribute("style");
       });

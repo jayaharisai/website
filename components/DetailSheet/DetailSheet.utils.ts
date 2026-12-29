@@ -28,6 +28,7 @@ export function morph(from: HTMLElement, to: HTMLElement, update: () => void) {
   transition.finished.finally(() => name(to, false));
 }
 
+const SLOP_PX = 8; // movement before deciding what the finger is doing
 const CLOSE_AFTER_PX = 120;
 const CLOSE_SPEED = 0.5; // px per ms: a quick flick closes even if it is short
 
@@ -61,19 +62,27 @@ export function swipeToClose(sheet: HTMLElement, scroller: HTMLElement, close: (
     const dx = touch.clientX - start.x;
     const dy = touch.clientY - start.y;
     if (!pulling) {
+      // a finger wobbles when it lands, so wait for a clear direction. Meanwhile, keep the
+      // browser from starting its own bounce, which would fight the drag.
+      if (Math.hypot(dx, dy) < SLOP_PX) {
+        if (dy >= 0) event.preventDefault();
+        return;
+      }
       // sideways or upwards is ordinary scrolling
       if (dy <= 0 || dy < Math.abs(dx)) {
         start = null;
         return;
       }
       pulling = true;
+      // keeps the sheet and its live preview on their own layer, so they do not shimmer
+      sheet.style.willChange = "transform";
     }
     // stops the browser from scrolling or bouncing instead
     event.preventDefault();
 
     speed = (touch.clientY - last.y) / Math.max(event.timeStamp - last.time, 1);
     last = { y: touch.clientY, time: event.timeStamp };
-    pulled = Math.max(dy, 0);
+    pulled = Math.max(dy - SLOP_PX, 0);
     const scale = 1 - Math.min(pulled / 1400, 0.2);
     sheet.style.transform = `translate3d(${dx * 0.6}px, ${pulled * 0.7}px, 0) scale(${scale})`;
     sheet.style.borderRadius = "32px";

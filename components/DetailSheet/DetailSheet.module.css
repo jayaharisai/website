@@ -1,5 +1,7 @@
 /* laptop and tablet: the same width as the card, only taller */
 .sheet {
+  /* stays visible although the card around it is hidden while open */
+  visibility: visible;
   position: fixed;
   inset: 0;
   margin: auto;
@@ -25,7 +27,7 @@
 .scroll {
   height: 100%;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior: none;
   outline: none;
 }
 
