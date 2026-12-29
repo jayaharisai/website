@@ -9,7 +9,10 @@
 .cover {
   position: relative;
   overflow: hidden;
-  border-radius: 24px;
+  --radius: 24px;
+  border-radius: var(--radius);
+  /* browsers can drop rounded overflow while something moves; clip-path holds */
+  clip-path: inset(0 round var(--radius));
 }
 
 .photo {
@@ -94,7 +97,6 @@
 @keyframes focus-in {
   from {
     opacity: 0;
-    filter: blur(6px);
     transform: translateY(16px) scale(0.97);
   }
 }

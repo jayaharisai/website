@@ -5,6 +5,9 @@ import { createWaves } from "./WaveField.utils";
 let waves: ReturnType<typeof createWaves>;
 let still = false;
 
+// the ribbons move very slowly, so 30 frames a second looks the same and spares the phone
+const MIN_FRAME_MS = 1000 / 30 - 2;
+
 self.onmessage = ({ data }: MessageEvent<WaveMessage>) => {
   if (data.type === "pointer") return waves.setPointer(data.point);
 
@@ -17,12 +20,13 @@ self.onmessage = ({ data }: MessageEvent<WaveMessage>) => {
 
   if (data.type === "start") {
     if (still) return self.postMessage("ready");
-    let ready = false;
-    // every screen refresh (60 or 120 Hz): a frame costs well under a millisecond
+    let drawnAt = 0;
     const loop = (time: number) => {
-      waves.draw(time);
-      if (!ready) self.postMessage("ready");
-      ready = true;
+      if (time - drawnAt >= MIN_FRAME_MS) {
+        waves.draw(time);
+        if (!drawnAt) self.postMessage("ready");
+        drawnAt = time;
+      }
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);

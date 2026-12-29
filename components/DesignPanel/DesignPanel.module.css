@@ -1,0 +1,57 @@
+.panel {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  gap: 8px;
+  list-style: none;
+}
+
+.colors li {
+  display: grid;
+  gap: 2px;
+}
+
+.swatch {
+  height: 52px;
+  margin-bottom: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.name {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.value {
+  color: var(--color-muted);
+  font: 500 11px var(--font-sans), sans-serif;
+}
+
+.type {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--color-tint);
+}
+
+.sample {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.notes {
+  display: grid;
+  gap: 6px;
+  padding-left: 18px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}

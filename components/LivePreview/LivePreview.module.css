@@ -1,0 +1,44 @@
+.preview {
+  position: relative;
+  overflow: hidden;
+  min-height: 180px;
+  --radius: 24px;
+  border-radius: var(--radius);
+  /* overflow alone does not round an iframe while its card moves in 3D; clip-path does */
+  clip-path: inset(0 round var(--radius));
+  isolation: isolate;
+  /* the site's own background, shown while it loads */
+  background: #0c0c0c;
+}
+
+.waiting {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: top left;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s ease-out;
+}
+
+.frame[data-loaded="true"] {
+  opacity: 1;
+}
+
+.tag {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+}

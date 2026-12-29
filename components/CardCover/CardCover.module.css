@@ -1,0 +1,26 @@
+.cover {
+  position: relative;
+  min-height: 180px;
+  --radius: 24px;
+  border-radius: var(--radius);
+  /* browsers can drop rounded overflow while something moves; clip-path holds */
+  clip-path: inset(0 round var(--radius));
+  background: linear-gradient(140deg, #eef0f8, #dcdcf7);
+}
+
+.tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+}
+
+.number {
+  position: absolute;
+  right: 20px;
+  bottom: 8px;
+  color: var(--color-accent);
+  font-size: 76px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  opacity: 0.35;
+}

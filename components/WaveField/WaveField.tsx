@@ -21,7 +21,8 @@ export function WaveField() {
     const size = (): Size => ({
       width: host.clientWidth,
       height: host.clientHeight,
-      scale: Math.min(window.devicePixelRatio || 1, 1.5),
+      // soft shapes: full retina resolution would be wasted work
+      scale: 1,
     });
 
     worker.onmessage = () => (host.dataset.ready = "true");
