@@ -1,0 +1,52 @@
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-primary: #111114;
+  --color-accent: #4b47d6;
+  --color-text: #111114;
+  --color-muted: #5f6069;
+  --color-tint: #f4f4f6;
+  --color-border: #e9e9ee;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* glossy arrow cursor, pink over anything clickable; the numbers are the tip position */
+html {
+  cursor: url("./cursor.svg") 4 4, auto;
+}
+
+a,
+button {
+  cursor: url("./cursor-hover.svg") 4 4, pointer;
+}
+
+body {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  width: min(396px, 100%);
+}
+
+/* app-like touch behaviour: no grey tap box, no long-press menu, no tap delay */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
+}

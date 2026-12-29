@@ -1,0 +1,72 @@
+.button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 500 15px var(--font-sans), sans-serif;
+  text-decoration: none;
+  /* slow spring back on release */
+  transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1), background 0.2s, border-color 0.2s;
+}
+
+/* ripple from the touch point */
+.button::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--press-x, 50%);
+  top: var(--press-y, 50%);
+  width: 24px;
+  height: 24px;
+  margin: -12px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transform: scale(16);
+  transition: transform 0.5s ease-out, opacity 0.5s;
+}
+
+.button[data-pressed] {
+  transform: scale(0.95);
+  transition-duration: 0.06s;
+}
+
+.button[data-pressed]::after {
+  opacity: 0.18;
+  transform: scale(1);
+  transition: none;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.solid {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.outline {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* hover only where there is a real mouse, so it never sticks after a tap */
+@media (hover: hover) {
+  .solid:hover {
+    background: var(--color-accent);
+  }
+
+  .outline:hover {
+    border-color: var(--color-text);
+  }
+}

@@ -1,0 +1,37 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  list-style: none;
+}
+
+.link {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-text);
+  font-size: 18px;
+  transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1), background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.link[data-pressed] {
+  transform: scale(0.86);
+  background: var(--color-tint);
+  transition-duration: 0.06s;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
