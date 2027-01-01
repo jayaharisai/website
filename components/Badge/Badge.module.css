@@ -1,18 +1,27 @@
-.badge {
+.pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.92);
+  background: var(--color-badge);
   font-size: 13px;
   font-weight: 700;
 }
 
-.badge::before {
+.pill::before {
   content: "";
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--color-accent);
+}
+
+.label {
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }

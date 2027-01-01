@@ -35,3 +35,18 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
+
+/* the circle look is the default above */
+.circle {
+}
+
+.plain {
+  gap: 0;
+}
+
+.plain .link {
+  width: 34px;
+  height: 34px;
+  border-color: transparent;
+  font-size: 16px;
+}

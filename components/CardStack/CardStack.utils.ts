@@ -5,12 +5,16 @@
 export function createStack(section: HTMLElement, stage: HTMLElement) {
   const cards = Array.from(stage.children as HTMLCollectionOf<HTMLElement>);
   let step = 1; // px of scrolling per card
+  let depth = 1; // the stylesheet's perspective
+  let middle = 0; // from the centre of the stage to the centre of the cards
   let fit = 1; // shrinks everything together when the tallest card does not fit a small screen
 
   function measure() {
     const style = getComputedStyle(stage);
     const room = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
     step = stage.clientHeight;
+    depth = parseFloat(style.perspective);
+    middle = cards[0].offsetTop + cards[0].offsetHeight / 2 - step / 2;
     fit = Math.min(1, room / Math.max(...cards.map((card) => card.offsetHeight)));
   }
 
@@ -29,9 +33,17 @@ export function createStack(section: HTMLElement, stage: HTMLElement) {
       // only the front card can be tapped or reached with the keyboard
       card.inert = Math.round(at) !== index;
 
-      card.style.transform = `translate3d(0, ${waiting * step - buried * 40}px, ${
-        -buried * 110 - waiting * 120
-      }px) scale(${fit}) rotateX(${waiting * 38}deg) rotateZ(${waiting * (index % 2 ? 5 : -5)}deg)`;
+      if (waiting) {
+        card.style.transform = `translate3d(0, ${waiting * step}px, ${-waiting * 120}px) scale(${fit}) rotateX(${
+          waiting * 38
+        }deg) rotateZ(${waiting * (index % 2 ? 5 : -5)}deg)`;
+      } else {
+        // the same perspective worked out in 2D: Safari drops real depth from the snapshots
+        // that view transitions animate, which made the cards jump
+        const far = depth / (depth + buried * 110);
+        const y = far * (middle - buried * 40) - middle;
+        card.style.transform = `translate(0, ${y}px) scale(${fit * far})`;
+      }
       card.style.opacity = String(Math.max(Math.min(3 - buried, 1), 0));
     });
   }

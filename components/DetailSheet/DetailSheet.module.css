@@ -20,7 +20,7 @@
 
 /* a soft wash of the card's own lavender, instead of a grey dim */
 .sheet::backdrop {
-  background: rgb(232 233 249 / calc(0.86 * (1 - var(--pull, 0))));
+  background: rgb(var(--backdrop) / calc(0.86 * (1 - var(--pull, 0))));
 }
 
 /* only the inside of the sheet scrolls */

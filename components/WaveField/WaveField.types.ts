@@ -6,4 +6,6 @@ export type Size = { width: number; height: number; scale: number };
 export type WaveMessage =
   | ({ type: "start"; canvas: OffscreenCanvas; still: boolean } & Size)
   | ({ type: "resize" } & Size)
-  | { type: "pointer"; point: Point | null };
+  | { type: "pointer"; point: Point | null }
+  | { type: "theme"; dark: boolean }
+  | { type: "pause"; paused: boolean };

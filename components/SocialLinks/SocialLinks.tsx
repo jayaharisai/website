@@ -5,9 +5,9 @@ import styles from "./SocialLinks.module.css";
 import type { SocialLinksProps } from "./SocialLinks.types";
 import { socialNetworks } from "./SocialLinks.utils";
 
-export function SocialLinks({ links }: SocialLinksProps) {
+export function SocialLinks({ links, variant = "circle" }: SocialLinksProps) {
   return (
-    <ul className={styles.list}>
+    <ul className={`${styles.list} ${styles[variant]}`}>
       {links.map(({ network, href }) => {
         const { label, Icon } = socialNetworks[network];
         return (

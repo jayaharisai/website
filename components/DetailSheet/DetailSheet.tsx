@@ -1,24 +1,31 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { FaXmark } from "react-icons/fa6";
 import { Button } from "@/components/Button";
 import styles from "./DetailSheet.module.css";
 import type { DetailSheetProps } from "./DetailSheet.types";
 import { morph, swipeToClose } from "./DetailSheet.utils";
 
-// closing goes through history, so the phone's back button and ✕ do the same thing
-const close = () => window.history.back();
-
 export function DetailSheet({ open, onClose, originRef, label, children }: DetailSheetProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const closing = useRef(false);
+
+  // closing goes through history, so the phone's back button and ✕ do the same thing.
+  // Only once per opening: going back twice would leave the site.
+  const close = useCallback(() => {
+    if (closing.current) return;
+    closing.current = true;
+    window.history.back();
+  }, []);
 
   useEffect(() => {
     const sheet = ref.current!;
     const origin = originRef.current!;
 
     if (open) {
+      closing.current = false;
       window.history.pushState({ sheet: true }, "");
       window.addEventListener("popstate", onClose);
       if (!sheet.open) {
@@ -39,11 +46,13 @@ export function DetailSheet({ open, onClose, originRef, label, children }: Detai
         // left over from a swipe
         sheet.removeAttribute("style");
       });
+    } else {
+      origin.style.visibility = "";
     }
   }, [open, onClose, originRef]);
 
   // on touch screens, pulling the sheet down puts the card back
-  useEffect(() => swipeToClose(ref.current!, scrollRef.current!, close), []);
+  useEffect(() => swipeToClose(ref.current!, scrollRef.current!, close), [close]);
 
   return (
     <dialog
@@ -54,6 +63,8 @@ export function DetailSheet({ open, onClose, originRef, label, children }: Detai
         event.preventDefault();
         close();
       }}
+      // browsers may close it themselves when Esc is pressed again
+      onClose={() => open && close()}
     >
       <Button variant="outline" className={styles.close} onClick={close} aria-label="Close">
         <FaXmark aria-hidden />

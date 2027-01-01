@@ -4,7 +4,7 @@
  */
 .section {
   position: relative;
-  height: calc(var(--cards) * 100lvh);
+  height: calc(var(--screens) * 100lvh);
 }
 
 .stage {
@@ -13,7 +13,7 @@
   display: grid;
   justify-content: center;
   align-content: center;
-  grid-template-columns: min(396px, 100%);
+  grid-template-columns: min(396px * var(--ui-scale), 100%);
   height: 100lvh;
   padding: 16px 16px calc(100lvh - 100svh + 16px);
   overflow: hidden;
@@ -21,11 +21,23 @@
   list-style: none;
 }
 
+/* phones: room below the card for the theme button in the corner */
+@media (max-width: 480px) {
+  .stage {
+    padding-bottom: calc(100lvh - 100svh + 56px);
+  }
+}
+
 /* every card shares one cell, so they are all as tall as the tallest and line up exactly */
 .slot {
   grid-area: 1 / 1;
   display: grid;
   will-change: transform;
+}
+
+/* larger cards on very large monitors */
+.slot > * {
+  zoom: var(--ui-scale);
 }
 
 /* until the script places them, later cards must not cover the first one */
@@ -48,8 +60,18 @@
   scroll-snap-stop: always;
 }
 
-/* without motion it is a normal list of cards */
-@media (prefers-reduced-motion: reduce) {
+/* drawn over the pinned stage, starting one screen before the stack ends */
+.next {
+  position: relative;
+  z-index: 1;
+  margin-top: -100lvh;
+  scroll-snap-align: start;
+  /* a fast swipe cannot jump over it */
+  scroll-snap-stop: always;
+}
+
+/* without motion, or without scripts, it is a normal list of cards */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   :global(html):has(.section) {
     scroll-snap-type: none;
   }
@@ -62,6 +84,10 @@
     position: static;
     height: auto;
     gap: 24px;
+  }
+
+  .next {
+    margin-top: 0;
   }
 
   .slot {

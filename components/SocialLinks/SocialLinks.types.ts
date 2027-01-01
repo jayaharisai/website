@@ -7,4 +7,6 @@ export type SocialLink = {
 
 export type SocialLinksProps = {
   links: SocialLink[];
+  /** "plain" shows small icons without circles. */
+  variant?: "circle" | "plain";
 };

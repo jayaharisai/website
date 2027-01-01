@@ -16,6 +16,18 @@ const RIBBONS = [
   { at: 0.4, size: 0.13, phase: 3.4, mesh: true },
 ];
 
+// page, ribbon from lit to shaded edge, and hair lines
+const LIGHT = {
+  page: "#fdfdfe",
+  ribbon: ["255 255 255 / 0.95", "236 237 240 / 0.75", "212 214 220 / 0.3"],
+  strand: "140 144 156 / 0.22",
+};
+const DARK: typeof LIGHT = {
+  page: "#0c0b14",
+  ribbon: ["38 36 60 / 0.7", "27 26 44 / 0.5", "18 17 30 / 0.2"],
+  strand: "147 141 255 / 0.14",
+};
+
 export function createWaves(canvas: OffscreenCanvas) {
   const context = canvas.getContext("2d")!;
   let target: Point | null = null;
@@ -24,6 +36,7 @@ export function createWaves(canvas: OffscreenCanvas) {
 
   let size: Size = { width: 1, height: 1, scale: 1 };
   let drawnAt = 0;
+  let colors = LIGHT;
 
   function resize(next: Size) {
     size = next;
@@ -51,7 +64,7 @@ export function createWaves(canvas: OffscreenCanvas) {
     eased.strength += ((target ? 1 : 0) - eased.strength) * fade;
 
     context.setTransform(scale, 0, 0, scale, 0, 0);
-    context.fillStyle = "#fdfdfe";
+    context.fillStyle = colors.page;
     context.fillRect(0, 0, width, height);
 
     // draw in a tilted space centred on the screen, so ribbons are simple waves
@@ -91,9 +104,9 @@ export function createWaves(canvas: OffscreenCanvas) {
       const bottom = edge(1);
 
       const shade = context.createLinearGradient(0, middle - half, 0, middle + half);
-      shade.addColorStop(0, "rgb(255 255 255 / 0.95)");
-      shade.addColorStop(0.3, "rgb(236 237 240 / 0.75)");
-      shade.addColorStop(1, "rgb(212 214 220 / 0.3)");
+      shade.addColorStop(0, `rgb(${colors.ribbon[0]})`);
+      shade.addColorStop(0.3, `rgb(${colors.ribbon[1]})`);
+      shade.addColorStop(1, `rgb(${colors.ribbon[2]})`);
       context.fillStyle = shade;
       context.beginPath();
       top.forEach(({ x, y }) => context.lineTo(x, y));
@@ -102,7 +115,7 @@ export function createWaves(canvas: OffscreenCanvas) {
 
       if (!mesh) continue;
       context.lineWidth = 0.6;
-      context.strokeStyle = "rgb(140 144 156 / 0.22)";
+      context.strokeStyle = `rgb(${colors.strand})`;
       context.beginPath();
       for (let strand = 0; strand <= STRANDS; strand++) {
         const mix = strand / STRANDS;
@@ -116,5 +129,7 @@ export function createWaves(canvas: OffscreenCanvas) {
     }
   }
 
-  return { resize, draw, setPointer: (next: Point | null) => (target = next) };
+  const setDark = (dark: boolean) => (colors = dark ? DARK : LIGHT);
+
+  return { resize, draw, setDark, setPointer: (next: Point | null) => (target = next) };
 }

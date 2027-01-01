@@ -1,10 +1,16 @@
 import avatar from "@/public/profile/avatar.jpg";
+import { AboutSection } from "@/components/AboutSection";
 import { CardStack } from "@/components/CardStack";
+import { NeuralScene } from "@/components/NeuralScene";
 import { ProfileCard } from "@/components/ProfileCard";
 import { ShowcaseCard } from "@/components/ShowcaseCard";
+import type { SocialLink } from "@/components/SocialLinks";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { WaveField } from "@/components/WaveField";
+import { about } from "@/lib/about";
 import { emailLink, whatsappLink } from "@/lib/links";
 import { offlineFlag } from "@/lib/projects";
+import { skillGroups } from "@/lib/skills";
 
 const EMAIL = "jayaharisai1212@gmail.com";
 const WHATSAPP_NUMBER = "918977482155"; // country code + number, digits only
@@ -19,11 +25,25 @@ const DETAILS = ["The problem", "What I built", "How it works", "What I learned"
 
 export default function Home() {
   const whatsapp = whatsappLink(WHATSAPP_NUMBER, WHATSAPP_MESSAGE);
+  const links: SocialLink[] = [
+    { network: "linkedin", href: "https://www.linkedin.com/in/jayaharisai-tothala-5a10b2252/" },
+    { network: "github", href: "https://github.com/jayaharisai" },
+    { network: "whatsapp", href: whatsapp },
+  ];
 
   return (
     <main>
       <WaveField />
-      <CardStack>
+      <CardStack
+        next={
+          <AboutSection
+            label="About me"
+            {...about}
+            linksLabel="Social"
+            links={links}
+          />
+        }
+      >
         <ProfileCard
           avatarSrc={avatar}
           badge="Jay"
@@ -35,11 +55,7 @@ export default function Home() {
           }}
           connectHref={emailLink(EMAIL)}
           messageHref={whatsapp}
-          links={[
-            { network: "linkedin", href: "https://www.linkedin.com/in/jayaharisai-tothala-5a10b2252/" },
-            { network: "github", href: "https://github.com/jayaharisai" },
-            { network: "whatsapp", href: whatsapp },
-          ]}
+          links={links}
         />
         <ShowcaseCard
           number="01"
@@ -68,6 +84,12 @@ export default function Home() {
           />
         ))}
       </CardStack>
+      <NeuralScene
+        label="My skills"
+        title="How I trained my brain on all of these"
+        groups={skillGroups}
+      />
+      <ThemeToggle />
     </main>
   );
 }

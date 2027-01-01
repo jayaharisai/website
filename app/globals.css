@@ -7,6 +7,52 @@
   --color-muted: #5f6069;
   --color-tint: #f4f4f6;
   --color-border: #e9e9ee;
+  --color-on-primary: #ffffff;
+  --color-badge: rgb(255 255 255 / 0.92);
+  --cover-from: #eef0f8;
+  --cover-to: #dcdcf7;
+  --backdrop: 232 233 249;
+  /* everything grows on very large monitors, where it would look lost */
+  --ui-scale: 1;
+  color-scheme: light;
+}
+
+@media (min-width: 2300px) and (min-height: 1150px) {
+  :root {
+    --ui-scale: 1.35;
+  }
+}
+
+@media (min-width: 3200px) and (min-height: 1600px) {
+  :root {
+    --ui-scale: 1.8;
+  }
+}
+
+/* the canvas drawings take the matching colours from lib/theme.ts */
+:root[data-theme="dark"] {
+  --color-bg: #0c0b14;
+  --color-surface: #191826;
+  --color-primary: #f0f0f8;
+  --color-accent: #938dff;
+  --color-text: #f0f0f8;
+  --color-muted: #a6a6ba;
+  --color-tint: #232234;
+  --color-border: #302e45;
+  --color-on-primary: #111114;
+  --color-badge: rgb(25 24 38 / 0.9);
+  --cover-from: #1f1e33;
+  --cover-to: #2b2950;
+  --backdrop: 20 18 38;
+  color-scheme: dark;
+}
+
+/* the theme switch reveals the new colours itself (see ThemeToggle), so no cross-fade */
+html[data-theming]::view-transition-old(root),
+html[data-theming]::view-transition-new(root),
+::view-transition-new(synapse) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 *,

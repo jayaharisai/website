@@ -51,7 +51,7 @@
 
 .solid {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .outline {
