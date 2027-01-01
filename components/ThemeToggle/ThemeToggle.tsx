@@ -2,8 +2,8 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { FaMoon, FaSun } from "react-icons/fa6";
+import { CornerButton } from "@/components/CornerButton";
 import { isDark, setTheme, syncBrowserBar, THEME_EVENT } from "@/lib/theme";
-import styles from "./ThemeToggle.module.css";
 import { neuralSwitch } from "./ThemeToggle.utils";
 
 const subscribe = (onChange: () => void) => {
@@ -19,9 +19,8 @@ export function ThemeToggle() {
   useEffect(() => void syncBrowserBar(), []);
 
   return (
-    <button
-      type="button"
-      className={styles.toggle}
+    <CornerButton
+      fixed
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
       onClick={(event) => {
         const box = event.currentTarget.getBoundingClientRect();
@@ -29,6 +28,6 @@ export function ThemeToggle() {
       }}
     >
       {dark ? <FaSun aria-hidden /> : <FaMoon aria-hidden />}
-    </button>
+    </CornerButton>
   );
 }

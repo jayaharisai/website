@@ -1,0 +1,155 @@
+/* a swipe to the side moves the world, and must not go back a page */
+:global(html):has([data-state="open"] .world) {
+  overscroll-behavior-x: none;
+}
+
+.stage {
+  --corner-lift: calc(100lvh - 100svh);
+  position: relative;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  /* a finger going up or down scrolls the page; starting sideways, it moves the world freely */
+  touch-action: pan-y;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+}
+
+.world[data-ready] {
+  opacity: 1;
+}
+
+.world[data-over] {
+  cursor: url("../../app/cursor-hover.svg") 4 4, pointer;
+}
+
+.world:active {
+  cursor: grabbing;
+}
+
+/* in the sky above the horizon */
+.heading {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(18px, 4vh, 48px) 20px 0;
+  zoom: var(--ui-scale);
+  text-align: center;
+  pointer-events: none;
+}
+
+.title {
+  font-size: clamp(24px, 3.2vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.title em {
+  font-family: var(--font-display), serif;
+  font-size: 1.12em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* where on the world you are */
+.position {
+  position: absolute;
+  top: clamp(18px, 4vh, 48px);
+  left: 28px;
+  zoom: var(--ui-scale);
+  color: var(--color-muted);
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.position + .position {
+  right: 28px;
+  left: auto;
+}
+
+@media (max-width: 900px) {
+  .position {
+    display: none;
+  }
+}
+
+.ticker {
+  position: absolute;
+  bottom: calc(100lvh - 100svh + 16px);
+  left: 50%;
+  width: min(460px, 100% - 128px);
+  translate: -50% 0;
+  zoom: var(--ui-scale);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-surface) 95%, transparent);
+  /* the shared fade at both ends would also fade the box */
+  mask-image: none;
+}
+
+.item {
+  padding: 13px 18px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 14px var(--font-sans), sans-serif;
+  white-space: nowrap;
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+
+.status {
+  margin-right: 6px;
+  color: var(--color-accent);
+}
+
+@media (max-height: 500px) {
+  .title {
+    font-size: 20px;
+  }
+
+  .heading {
+    gap: 6px;
+    padding-top: 8px;
+  }
+}
+
+/* one title, standing still */
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    max-height: 46px;
+  }
+}
+
+/* the sides of the box a post arrives as; see PostGlobe.flight.ts */
+.face {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.side {
+  background: color-mix(in srgb, var(--color-accent) 70%, #15122b);
+}

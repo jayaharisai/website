@@ -1,0 +1,21 @@
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px clamp(18px, 2.6vw, 40px);
+  color: var(--color-text);
+  font-size: clamp(14px, 1.4vw, 19px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.skill svg {
+  font-size: 1.25em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill {
+    padding: 4px 10px;
+  }
+}

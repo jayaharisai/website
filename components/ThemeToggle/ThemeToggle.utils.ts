@@ -1,6 +1,6 @@
 /**
  * The neural switch: neurons branch out from the button, and the new theme soaks through
- * behind them with a soft edge. The branches light up as they grow, then fade away.
+ * behind them with a soft edge (on touch screens the whole page melts into it). The branches light up as they grow, then fade away.
  */
 import { palette } from "@/lib/theme";
 
@@ -8,6 +8,16 @@ const DURATION_MS = 1600;
 const FRAMES = 30;
 // a soft edge: solid in the middle, fading out over the outer half
 const MASK = "radial-gradient(closest-side, #000 50%, rgb(0 0 0 / 0.5) 74%, transparent)";
+
+// every colour in app/globals.css that changes with the theme
+const COLORS = [
+  ...["bg", "surface", "primary", "accent", "text", "muted", "tint", "border", "on-primary", "badge"].map(
+    (name) => `--color-${name}`,
+  ),
+  "--cover-from",
+  "--cover-to",
+  "--backdrop",
+];
 
 /** One piece of a branch; `far` is how far along the branches it starts. */
 type Piece = { length: number;  from: [number, number]; bend: [number, number]; to: [number, number]; far: number; size: number; tip: boolean };
@@ -85,11 +95,33 @@ function drawBranches(context: CanvasRenderingContext2D, pieces: Piece[], front:
   }
 }
 
-/** Runs `apply`, revealing its result from the point (x, y). */
+/**
+ * Runs `apply`, then blends from the old colours to the new ones. They are set frame by frame,
+ * because Safari does not repaint the page when a CSS transition changes them.
+ */
+function createMelt(apply: () => void) {
+  const { style } = document.documentElement;
+  const read = () => {
+    const now = getComputedStyle(document.documentElement);
+    return COLORS.map((name) => now.getPropertyValue(name));
+  };
+  const before = read();
+  apply();
+  const after = read();
+  const able = CSS.supports("color", "color-mix(in srgb, red, blue)");
+
+  return (amount: number) =>
+    COLORS.forEach((name, i) => {
+      if (!able || amount >= 1) style.removeProperty(name);
+      else style.setProperty(name, `color-mix(in srgb, ${after[i]} ${amount * 100}%, ${before[i]})`);
+    });
+}
+
+/** Runs `apply` while branches grow from the point (x, y), with the new theme behind them. */
 export function neuralSwitch(x: number, y: number, apply: () => void) {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
-  if (still || !document.startViewTransition) return apply();
+  if (still) return apply();
   if (root.dataset.theming) return;
 
   const width = window.innerWidth;
@@ -98,22 +130,55 @@ export function neuralSwitch(x: number, y: number, apply: () => void) {
   // wide enough that the solid middle of the mask ends up covering the farthest corner
   const full = (Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) * 2) / 0.5;
 
-  // drawn live above the two snapshots (see globals.css)
   const canvas = document.createElement("canvas");
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = width * ratio;
   canvas.height = height * ratio;
   canvas.style.cssText =
-    "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647;view-transition-name:synapse";
+    "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647";
   const context = canvas.getContext("2d")!;
   context.scale(ratio, ratio);
 
-  root.dataset.theming = "true";
+  let frame = 0;
+  const finish = () => {
+    cancelAnimationFrame(frame);
+    canvas.remove();
+    delete root.dataset.theming;
+  };
+  const animate = (melt?: (amount: number) => void) => {
+    const start = performance.now();
+    const draw = (now: number) => {
+      const time = clamp((now - start) / DURATION_MS);
+      // the branches run just ahead of the colour, then fade
+      drawBranches(context, pieces, ease(time) * full * 0.42, clamp((1 - time) / 0.4));
+      // the colours arrive before the last branches are gone
+      melt?.(ease(clamp(time / 0.7)));
+      if (time < 1) frame = requestAnimationFrame(draw);
+      else if (melt) finish();
+    };
+    frame = requestAnimationFrame(draw);
+  };
+  // phones place a snapshot of the page differently from the page itself, because of their
+  // address bar, so everything would jump: there the real page changes colour instead
+  const touch = window.matchMedia("(pointer: coarse)").matches;
+  if (touch || !document.startViewTransition) {
+    document.body.append(canvas);
+    const melt = createMelt(() => {
+      // together with the theme, so nothing starts to fade before it
+      root.dataset.theming = "melt";
+      apply();
+    });
+    melt(0);
+    return animate(melt);
+  }
+
+  // drawn live above the two snapshots (see globals.css)
+  canvas.style.setProperty("view-transition-name", "synapse");
+  root.dataset.theming = "reveal";
   const transition = document.startViewTransition(() => {
     apply();
     document.body.append(canvas);
   });
-  let frame = 0;
   transition.ready.then(() => {
     const shapes = Array.from({ length: FRAMES + 1 }, (_, i) => {
       const size = Math.max(ease(i / FRAMES) * full, 1);
@@ -129,19 +194,8 @@ export function neuralSwitch(x: number, y: number, apply: () => void) {
       fill: "both",
       pseudoElement: "::view-transition-new(root)",
     });
-    const start = performance.now();
-    const draw = (now: number) => {
-      const time = clamp((now - start) / DURATION_MS);
-      // the branches run just ahead of the colour, then fade
-      drawBranches(context, pieces, ease(time) * full * 0.42, clamp((1 - time) / 0.4));
-      if (time < 1) frame = requestAnimationFrame(draw);
-    };
-    frame = requestAnimationFrame(draw);
+    animate();
     // skipped, e.g. when the window is resized: the theme has changed all the same
   }, () => {});
-  transition.finished.finally(() => {
-    cancelAnimationFrame(frame);
-    canvas.remove();
-    delete root.dataset.theming;
-  });
+  transition.finished.finally(finish);
 }

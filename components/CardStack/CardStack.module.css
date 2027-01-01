@@ -70,6 +70,18 @@
   scroll-snap-stop: always;
 }
 
+/* the cards give way when the next section springs open over them (see SpringSection) */
+@media (prefers-reduced-motion: no-preference) {
+  .stage {
+    transition: transform 0.75s var(--spring);
+  }
+
+  .section:has(+ .next [data-state="open"]) .stage,
+  .section:has(+ .next [data-state="squeezed"]) .stage {
+    transform: translateY(-5%) scale(0.86);
+  }
+}
+
 /* without motion, or without scripts, it is a normal list of cards */
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   :global(html):has(.section) {

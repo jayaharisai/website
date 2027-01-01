@@ -1,0 +1,71 @@
+.figure {
+  aspect-ratio: 4 / 5;
+}
+
+.body {
+  position: relative;
+  height: 100%;
+}
+
+/* pictures, and the dots exactly on top of them */
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* one picture per theme; `display: none` also stops the dots of the hidden one */
+.night,
+:global([data-theme="dark"]) .day {
+  display: none;
+}
+
+:global([data-theme="dark"]) .night {
+  display: block;
+}
+
+/* while the page melts into its new colours, the old one fades out and the new one fades in.
+   Only then: at any other time the fade would start again and he would blink */
+:global(html[data-theming="melt"]) :is(.day, .night) {
+  transition: display 1.1s allow-discrete, opacity 1.1s ease-in-out;
+}
+
+:global(html[data-theming="melt"]:not([data-theme="dark"])) .day,
+:global(html[data-theming="melt"][data-theme="dark"]) .night {
+  animation: appear 1.1s ease-in-out;
+}
+
+.night,
+:global([data-theme="dark"]) .day {
+  opacity: 0;
+}
+
+:global([data-theme="dark"]) .night {
+  opacity: 1;
+}
+
+/* white dots are brighter on a dark shirt */
+.night canvas {
+  opacity: 0.7;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* breathing: picture and dots move as one */
+@media (prefers-reduced-motion: no-preference) {
+  .body {
+    will-change: transform;
+    animation: breathe 7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes breathe {
+  to {
+    transform: translateY(-10px);
+  }
+}

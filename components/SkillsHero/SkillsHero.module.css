@@ -1,0 +1,133 @@
+/* one screen */
+.section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100lvh;
+  /* keeps the content clear of the phone's address bar */
+  padding-bottom: calc(100lvh - 100svh + 12px);
+  overflow: hidden;
+  background: radial-gradient(closest-side at 50% 45%, var(--backdrop), transparent), var(--color-bg);
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 0;
+  max-width: 640px;
+  padding: 24px;
+  zoom: var(--ui-scale);
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(30px, 4.4vw, 62px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.title em {
+  font-family: var(--font-display), serif;
+  font-size: 1.12em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.text {
+  max-width: 22em;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.5;
+}
+
+.action {
+  padding-inline: 28px;
+}
+
+/* he stands on the left, fading out behind the strip */
+.figure {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  height: min(88%, 50vw / 0.8);
+  pointer-events: none;
+}
+
+/* beside him, in the space his hand points to */
+@media (min-aspect-ratio: 11 / 10) {
+  .copy {
+    align-items: flex-start;
+    align-self: flex-start;
+    margin-left: calc(50vw / var(--ui-scale));
+    text-align: left;
+  }
+}
+
+.strip {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  /* leaves the corner free for the theme button */
+  margin-bottom: 52px;
+}
+
+@media (min-width: 900px) {
+  .strip {
+    margin-bottom: 20px;
+  }
+}
+
+/* upright screens: words on top, him below them */
+@media (max-aspect-ratio: 11 / 10) {
+  .copy {
+    justify-content: flex-start;
+    gap: 14px;
+    padding-top: clamp(28px, 8vh, 96px);
+  }
+
+  .figure {
+    bottom: 84px;
+    height: min(41%, 96vw / 0.8);
+  }
+}
+
+@media (max-aspect-ratio: 11 / 10) and (min-height: 900px) {
+  .figure {
+    height: min(60%, 90vw / 0.8);
+  }
+}
+
+/* short screens: tighter */
+@media (max-height: 620px) {
+  /* keeps his hair on the screen */
+  .figure {
+    max-height: calc(100% - 56px);
+  }
+
+  .copy {
+    gap: 10px;
+    padding-block: 12px;
+  }
+
+  .title {
+    font-size: clamp(24px, 4vw, 40px);
+    max-width: 12em;
+  }
+
+  .text {
+    font-size: 13px;
+  }
+
+  .strip {
+    margin-bottom: 8px;
+    padding-right: 56px;
+  }
+}

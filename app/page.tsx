@@ -1,15 +1,19 @@
 import avatar from "@/public/profile/avatar.jpg";
+import offlineFlagPoster from "@/public/projects/offlineflag.webp";
 import { AboutSection } from "@/components/AboutSection";
 import { CardStack } from "@/components/CardStack";
-import { NeuralScene } from "@/components/NeuralScene";
+import { PostGlobe } from "@/components/PostGlobe";
 import { ProfileCard } from "@/components/ProfileCard";
 import { ShowcaseCard } from "@/components/ShowcaseCard";
+import { SilkBackdrop } from "@/components/SilkBackdrop";
+import { SkillsHero } from "@/components/SkillsHero";
+import { SpringSection } from "@/components/SpringSection";
 import type { SocialLink } from "@/components/SocialLinks";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { WaveField } from "@/components/WaveField";
 import { about } from "@/lib/about";
 import { emailLink, whatsappLink } from "@/lib/links";
 import { offlineFlag } from "@/lib/projects";
+import { posts } from "@/lib/posts";
 import { skillGroups } from "@/lib/skills";
 
 const EMAIL = "jayaharisai1212@gmail.com";
@@ -33,15 +37,17 @@ export default function Home() {
 
   return (
     <main>
-      <WaveField />
+      <SilkBackdrop finish="satin" fixed />
       <CardStack
         next={
-          <AboutSection
-            label="About me"
-            {...about}
-            linksLabel="Social"
-            links={links}
-          />
+          <SpringSection>
+            <AboutSection
+              label="About me"
+              {...about}
+              linksLabel="Social"
+              links={links}
+            />
+          </SpringSection>
         }
       >
         <ProfileCard
@@ -64,7 +70,12 @@ export default function Home() {
           text={offlineFlag.text}
           details={offlineFlag.sections}
           design={offlineFlag.design}
-          site={{ url: offlineFlag.url, pageWidth: 820, fromTop: 80 }}
+          site={{
+            url: offlineFlag.url,
+            pageWidth: 820,
+            fromTop: 80,
+            poster: offlineFlagPoster,
+          }}
           author={{
             avatarSrc: avatar,
             name: "Tothala Jayaharisai",
@@ -84,10 +95,29 @@ export default function Home() {
           />
         ))}
       </CardStack>
-      <NeuralScene
-        label="My skills"
-        title="How I trained my brain on all of these"
-        groups={skillGroups}
+      <SpringSection>
+        <SkillsHero
+          label="My skills"
+          title={
+            <>
+              How I <em>trained</em> my brain on <em>all</em> of these.
+            </>
+          }
+          text="Agents, RAG and fine-tuning, built into systems that run on the cloud. Still learning every day."
+          action={{ label: "Let's talk", href: whatsapp }}
+          skills={skillGroups.flatMap((group) => group.skills)}
+        />
+      </SpringSection>
+      <PostGlobe
+        label="Blog"
+        title={
+          <>
+            Notes on what I <em>build</em> and <em>break</em>.
+          </>
+        }
+        status="Read"
+        author="Tothala Jayaharisai"
+        posts={posts}
       />
       <ThemeToggle />
     </main>

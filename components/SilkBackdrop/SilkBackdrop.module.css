@@ -1,0 +1,36 @@
+.silk {
+  --strength: 1;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* fades in with the first frame, so it never pops in */
+  opacity: 0;
+  transition: opacity 1s ease-out;
+}
+
+.silk[data-ready] {
+  opacity: var(--strength);
+}
+
+.fixed {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+  z-index: -1;
+}
+
+/* the same light would glare on dark cloth */
+:global([data-theme="dark"]) .matte {
+  --strength: 0.11;
+}
+
+:global([data-theme="dark"]) .satin {
+  --strength: 0.2;
+}
+
+/* the theme switch takes a picture of the page, which must not catch a half-way fade */
+:global(html[data-theming="reveal"]) .silk {
+  transition: none;
+}

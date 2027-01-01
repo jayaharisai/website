@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Sans, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import { themeScript } from "@/lib/theme";
 import avatar from "@/public/profile/avatar.jpg";
 import "./globals.css";
@@ -7,6 +7,14 @@ import "./globals.css";
 const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+});
+
+// the italic accent words in large headlines
+const display = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-display",
 });
 
 // used to show a project's typeface in its design section; fetched only when shown
@@ -50,7 +58,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     // the script may set the theme before React starts
-    <html lang="en" className={`${sans.variable} ${project.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${project.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -107,25 +107,3 @@
     margin-top: 0;
   }
 }
-
-/* leaving, the words sink back while the next section rises (where the browser supports it) */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .panel > * {
-      animation: sink linear both;
-      animation-timeline: --about;
-      animation-range: exit 0% exit 80%;
-    }
-
-    .about {
-      view-timeline: --about block;
-    }
-  }
-}
-
-@keyframes sink {
-  to {
-    opacity: 0;
-    transform: translateY(30vh) scale(0.9);
-  }
-}

@@ -11,9 +11,11 @@
   --color-badge: rgb(255 255 255 / 0.92);
   --cover-from: #eef0f8;
   --cover-to: #dcdcf7;
-  --backdrop: 232 233 249;
+  --backdrop: #e8e9f9;
   /* everything grows on very large monitors, where it would look lost */
   --ui-scale: 1;
+  /* overshoots, dips and settles */
+  --spring: linear(0, 0.06 5%, 0.33 14%, 0.72 25%, 0.98 35%, 1.09 44%, 1.1 50%, 1.05 62%, 1 73%, 0.99 82%, 1);
   color-scheme: light;
 }
 
@@ -43,13 +45,18 @@
   --color-badge: rgb(25 24 38 / 0.9);
   --cover-from: #1f1e33;
   --cover-to: #2b2950;
-  --backdrop: 20 18 38;
+  --backdrop: #141226;
   color-scheme: dark;
 }
 
+/* touch screens blend the colours themselves (see ThemeToggle); these would lag behind */
+html[data-theming="melt"] :is(a, button) {
+  transition-property: transform;
+}
+
 /* the theme switch reveals the new colours itself (see ThemeToggle), so no cross-fade */
-html[data-theming]::view-transition-old(root),
-html[data-theming]::view-transition-new(root),
+html[data-theming="reveal"]::view-transition-old(root),
+html[data-theming="reveal"]::view-transition-new(root),
 ::view-transition-new(synapse) {
   animation: none;
   mix-blend-mode: normal;

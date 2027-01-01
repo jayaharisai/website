@@ -1,0 +1,177 @@
+.article {
+  min-height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* how far someone has read */
+.progress {
+  display: none;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  min-height: 78svh;
+  padding: max(72px, env(safe-area-inset-top)) clamp(22px, 7vw, 120px) 56px;
+  background: var(--page);
+  color: var(--ink);
+}
+
+.words {
+  zoom: var(--ui-scale);
+}
+
+.topic {
+  color: var(--highlight);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 16px;
+  font-size: clamp(38px, 6vw, 88px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.intro {
+  max-width: 34em;
+  margin-top: 24px;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.meta {
+  margin-top: 28px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.art {
+  justify-self: center;
+  width: min(100%, 60svh);
+  height: auto;
+}
+
+.body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(48px, 9vh, 96px) 22px clamp(96px, 18vh, 180px);
+  zoom: var(--ui-scale);
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.section + .section {
+  margin-top: 56px;
+}
+
+.section p + p {
+  margin-top: 18px;
+}
+
+.heading {
+  margin-bottom: 14px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.points {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  list-style: none;
+}
+
+.points li {
+  position: relative;
+  padding-left: 28px;
+}
+
+/* a small tile, like the ones on the world */
+.points li::before {
+  content: "";
+  position: absolute;
+  top: 0.58em;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--color-accent);
+}
+
+.code {
+  margin-top: 24px;
+  padding: 22px;
+  overflow-x: auto;
+  border-radius: 16px;
+  background: #15142a;
+  color: #e9e8ff;
+  font: 14px/1.7 ui-monospace, monospace;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: end;
+    gap: 28px;
+    padding-bottom: 36px;
+  }
+
+  .art {
+    grid-row: 1;
+    justify-self: start;
+    width: min(46vw, 26svh);
+  }
+
+  .body {
+    font-size: 17px;
+  }
+}
+
+/* tied to the scroll position by the browser itself, so nothing can lag */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .progress {
+      display: block;
+      position: sticky;
+      z-index: 1;
+      top: 0;
+      height: 4px;
+      margin-bottom: -4px;
+      background: var(--color-accent);
+      transform-origin: left;
+      animation: read linear both;
+      animation-timeline: scroll(nearest);
+    }
+
+    .section {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 140px;
+    }
+  }
+}
+
+@keyframes read {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}

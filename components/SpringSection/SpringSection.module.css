@@ -1,0 +1,49 @@
+.spring {
+  position: relative;
+  /* each one paints over the one before it */
+  z-index: 1;
+  /* hides the overshoot, which would otherwise make the page longer for a moment */
+  overflow: clip;
+  box-shadow: 0 -20px 60px rgb(17 17 20 / 0.08);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* stays in view while a taller section is scrolled through */
+.sheet {
+  position: sticky;
+  top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet {
+    overflow: clip;
+    /* hinged at the top, so its edge stays where the scroll puts it */
+    transform-origin: center top;
+    transform: translateY(0) scale(1);
+    transition:
+      transform 0.75s var(--spring),
+      border-radius 0.4s ease-out;
+    will-change: transform;
+  }
+
+  /* not here yet: a smaller, rounded sheet */
+  .spring[data-state="waiting"] .sheet {
+    transform: translateY(0) scale(0.86);
+    border-radius: 44px;
+  }
+
+  /* pushed away: squeezed against the section that follows */
+  .spring[data-state="squeezed"] .sheet {
+    /* moved down by what it loses in height: changing the hinge instead would make it jump */
+    transform: translateY(16%) scale(0.9, 0.84);
+    border-radius: 44px;
+  }
+}
+
+/* without motion there is nothing to scroll through */
+@media (prefers-reduced-motion: reduce) {
+  .spring {
+    height: auto !important;
+  }
+}

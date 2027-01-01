@@ -24,23 +24,14 @@ export function setTheme(dark: boolean) {
 
 // colours are "r g b", ready for rgb(... / alpha); these mirror app/globals.css
 const LIGHT = {
-  ink: "17 17 20",
   accent: "75 71 214",
   spark: "139 92 246",
   bg: "#ffffff",
-  surface: "#ffffff",
-  border: "#e9e9ee",
-  /** Front to back through the brain. */
-  hues: ["14 148 222", "75 71 214", "139 92 246", "204 76 160"],
 };
 const DARK: typeof LIGHT = {
-  ink: "240 240 248",
   accent: "147 141 255",
   spark: "190 145 255",
   bg: "#0c0b14",
-  surface: "#191826",
-  border: "#302e45",
-  hues: ["56 189 248", "129 140 248", "180 146 255", "244 114 182"],
 };
 
 export const palette = () => (isDark() ? DARK : LIGHT);

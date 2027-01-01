@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Badge } from "@/components/Badge";
 import styles from "./LivePreview.module.css";
 import type { LivePreviewProps } from "./LivePreview.types";
@@ -10,8 +11,12 @@ const HIDDEN_FOOT = 450;
 // inside a sheet, wait for the card to finish opening so the animation stays smooth
 const AFTER_OPENING_MS = 550;
 
-/** A window onto a live website: the real page, scaled down and cropped. Not interactive. */
-export function LivePreview({ url, title, tag, pageWidth, fromTop, className }: LivePreviewProps) {
+/**
+ * A window onto a live website: the real page, scaled down and cropped. Not interactive.
+ * On touch screens a card shows only the picture of it, because drawing a whole second website
+ * in the middle of a swipe makes a phone stutter; the opened sheet has the live one.
+ */
+export function LivePreview({ url, title, tag, pageWidth, fromTop, poster, className }: LivePreviewProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [box, setBox] = useState({ scale: 0, height: 0 });
@@ -36,10 +41,12 @@ export function LivePreview({ url, title, tag, pageWidth, fromTop, className }: 
   const hasSize = box.scale > 0;
   useEffect(() => {
     if (!hasSize || ready) return;
+    const inSheet = ref.current!.closest("dialog");
+    if (!inSheet && window.matchMedia("(pointer: coarse)").matches) return;
+
     let timer = 0;
     const start = () => {
-      const delay = ref.current!.closest("dialog") ? AFTER_OPENING_MS : 0;
-      timer = window.setTimeout(() => setReady(true), delay);
+      timer = window.setTimeout(() => setReady(true), inSheet ? AFTER_OPENING_MS : 0);
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
@@ -51,10 +58,13 @@ export function LivePreview({ url, title, tag, pageWidth, fromTop, className }: 
 
   return (
     <div ref={ref} className={[styles.preview, className].filter(Boolean).join(" ")} data-morph="cover">
-      {/* shown until the site has loaded */}
-      <span className={styles.waiting} aria-hidden>
-        {title}
-      </span>
+      <Image
+        src={poster}
+        alt={`Preview of ${title}`}
+        className={styles.poster}
+        loading="eager"
+        draggable={false}
+      />
       {ready && hasSize && (
         <iframe
           className={styles.frame}

@@ -15,7 +15,7 @@ export type ShowcaseCardProps = {
   /** Shown when the card is opened. */
   details: ShowcaseSection[];
   /** Shows the real website as the cover instead of the numbered placeholder. */
-  site?: Pick<LivePreviewProps, "url" | "pageWidth" | "fromTop">;
+  site?: Pick<LivePreviewProps, "url" | "pageWidth" | "fromTop" | "poster">;
   design?: DesignPanelProps;
   author?: AuthorCardProps;
 };
